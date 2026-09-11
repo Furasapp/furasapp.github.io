@@ -170,16 +170,19 @@
   if (isAndroid) {
     document.getElementById('android-msg').style.display = 'block';
     document.getElementById('android-link').href = ANDROID_URL;
-    var androidLeadId = fbEventId();
-    fbq('track', 'Lead', {}, { eventID: androidLeadId });
-    sendCapiEvent('Lead', androidLeadId);
   } else {
     document.getElementById('ios-msg').style.display = 'block';
     document.getElementById('ios-link').href = IOS_URL;
-    var leadId = fbEventId();
-    fbq('track', 'Lead', {}, { eventID: leadId });
-    sendCapiEvent('Lead', leadId);
   }
+  // A page visit is not a download intent. Count the actual CTA click.
+  document.querySelectorAll('.badge').forEach(function (badge) {
+    badge.addEventListener('click', function () {
+      var eventId = fbEventId();
+      try { fbq('track', 'Lead', {}, { eventID: eventId }); } catch (_) {}
+      sendCapiEvent('Lead', eventId);
+    });
+  });
   </script>
+<script src="/attribution.js"></script>
 </body>
 </html>
