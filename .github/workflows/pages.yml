@@ -6,6 +6,7 @@ on:
   schedule:
     - cron: '17,47 * * * *'
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -31,6 +32,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Wait for Pages artifact registration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in {1..10}; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq .total_count)
+            if [ "$count" = 1 ]; then exit 0; fi
+            sleep 2
+          done
+          echo "The Pages artifact was uploaded but did not register"
+          exit 1
       - uses: actions/deploy-pages@v4
         id: publish
       - uses: actions/cache/restore@v4
