@@ -1,0 +1,54 @@
+name: Publish Furas website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: furas-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/configure-pages@v5
+      - run: node tests/tracking.cjs
+      - run: node scripts/build-jobs.mjs
+        env:
+          FURAS_SUPABASE_ANON_KEY: ${{ vars.FURAS_SUPABASE_ANON_KEY }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        id: publish
+      - uses: actions/cache/restore@v4
+        id: indexing-cache
+        with:
+          path: .indexing-cache
+          key: google-indexing-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: google-indexing-
+      - run: |
+          if [ -z "$GOOGLE_INDEXING_SERVICE_ACCOUNT" ]; then
+            echo "Google Indexing API service account is not configured"
+          else
+            node scripts/notify-google.mjs
+          fi
+        env:
+          GOOGLE_INDEXING_SERVICE_ACCOUNT: ${{ secrets.GOOGLE_INDEXING_SERVICE_ACCOUNT }}
+      - uses: actions/cache/save@v4
+        if: ${{ hashFiles('.indexing-cache/notified.json') != '' }}
+        with:
+          path: .indexing-cache
+          key: ${{ steps.indexing-cache.outputs.cache-primary-key }}
