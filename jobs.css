@@ -1,7 +1,8 @@
 :root{font:16px/1.55 system-ui,sans-serif;color:#1b3d29;background:#f5f3ee}
 body{margin:0}header,main{max-width:43rem;margin:auto;padding:1.25rem}
 header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-header a:first-child{font-size:1.4rem;font-weight:750}
+header>a{font-size:1.4rem;font-weight:750}
+header nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 a{color:inherit;text-underline-offset:.18em}
 h1{font-size:clamp(2rem,6vw,2.8rem);line-height:1.15;margin:0 0 1.25rem}
 h2{font-size:1.18rem;margin-block:1.5rem .4rem}

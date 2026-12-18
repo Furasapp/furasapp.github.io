@@ -44,7 +44,7 @@ const credentials = await requests(tokenUrl, {method:'POST',body:new URLSearchPa
   grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion:jwt + '.' + signature,
 })}).then(result => result.json());
 for (const url of changed) {
-  if (!/^https:\/\/furasapp\.com\/jobs\/[0-9a-f-]{36}\/$/.test(url)) throw new Error('Unexpected indexing URL');
+  if (!/^https:\/\/furasapp\.com\/(?:ar\/)?jobs\/[0-9a-f-]{36}\/$/.test(url)) throw new Error('Unexpected indexing URL');
   await requests('https://indexing.googleapis.com/v3/urlNotifications:publish', {
     method:'POST',headers:{Authorization:'Bearer ' + credentials.access_token,'Content-Type':'application/json'},
     body:JSON.stringify({url,type:desired[url] ? 'URL_UPDATED' : 'URL_DELETED'}),
