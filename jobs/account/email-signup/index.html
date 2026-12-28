@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Confirm your email · Furas</title>
+<script>
+const valid = /^#(?:verify|delivery-confirm|invite|delivery)=[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(location.hash);
+const banner = document.createElement('meta');
+banner.name = 'apple-itunes-app';
+banner.content = 'app-id=6769409699' + (valid ? ', app-argument=' + location.href : '');
+document.head.appendChild(banner);
+</script>
+<style>
+body{margin:0;background:#f6f3ed;color:#1b3d29;font:18px/1.55 system-ui,sans-serif}main{max-width:26rem;margin:10vh auto;padding:2rem;background:white;border-radius:20px}img{width:64px;border-radius:14px}h1{font-size:1.5rem}p{color:#46554b}a{display:inline-block;background:#1b3d29;color:white;border-radius:12px;padding:12px 24px;font-weight:bold;text-decoration:none}a[hidden]{display:none}
+</style>
+</head>
+<body><main><img src="/icon.png" alt="Furas"><h1>Confirm your email</h1><p id="help">Open Furas on the phone where you requested the email and enter the six-digit code. On iPhone, you can also tap Open in the Furas banner if it appears.</p></main>
+<script>
+const ar = navigator.language.toLowerCase().startsWith('ar');
+if (ar) {
+  document.documentElement.lang='ar'; document.documentElement.dir='rtl';
+  document.querySelector('h1').textContent='تأكيد بريدك الإلكتروني';
+}
+const help = document.getElementById('help');
+if (ar) help.textContent='افتح فُرص على الهاتف الذي طلبت منه الرسالة وأدخل الرمز المكوّن من ستة أرقام. على آيفون، يمكنك أيضًا الضغط على «فتح» في شريط فُرص إذا ظهر.';
+if (/^#(?:invite|delivery)=/.test(location.hash)) {
+  document.querySelector('h1').textContent = ar ? 'افتح دعوتك في فُرص' : 'Open your invitation in Furas';
+  help.textContent = ar ? 'افتح رابط الدعوة على الهاتف الذي ثبّتّ عليه تطبيق فُرص.' : 'Open this invitation on the phone where you installed Furas.';
+}
+</script></body></html>
