@@ -17,7 +17,7 @@ document.head.appendChild(banner);
 body{margin:0;background:#f6f3ed;color:#1b3d29;font:18px/1.55 system-ui,sans-serif}main{max-width:26rem;margin:10vh auto;padding:2rem;background:white;border-radius:20px}img{width:64px;border-radius:14px}h1{font-size:1.5rem}p{color:#46554b}a{display:inline-block;background:#1b3d29;color:white;border-radius:12px;padding:12px 24px;font-weight:bold;text-decoration:none}a[hidden]{display:none}
 </style>
 </head>
-<body><main><img src="/icon.png" alt="Furas"><h1>Confirm your email</h1><p id="help">Open Furas on the phone where you requested the email and enter the six-digit code. On iPhone, you can also tap Open in the Furas banner if it appears.</p></main>
+<body><main><img src="/icon.png" alt="Furas"><h1>Confirm your email</h1><p id="help">Open Furas on the phone where you requested the email and enter the six-digit code. On iPhone, you can also tap Open in the Furas banner if it appears.</p><a id="open-app" hidden>Open Furas</a></main>
 <script>
 const ar = navigator.language.toLowerCase().startsWith('ar');
 if (ar) {
@@ -29,5 +29,16 @@ if (ar) help.textContent='افتح فُرص على الهاتف الذي طلب�
 if (/^#(?:invite|delivery)=/.test(location.hash)) {
   document.querySelector('h1').textContent = ar ? 'افتح دعوتك في فُرص' : 'Open your invitation in Furas';
   help.textContent = ar ? 'افتح رابط الدعوة على الهاتف الذي ثبّتّ عليه تطبيق فُرص.' : 'Open this invitation on the phone where you installed Furas.';
+}
+if (valid && /Android/i.test(navigator.userAgent)) {
+  const openApp = document.getElementById('open-app');
+  openApp.href = 'intent://furasapp.com/jobs/account/email-signup/' + location.hash + '#Intent;scheme=https;package=com.yourname.localhire;end';
+  openApp.textContent = ar ? 'افتح فُرص' : 'Open Furas';
+  openApp.hidden = false;
+  if (/^#(?:invite|delivery)=/i.test(location.hash)) {
+    help.textContent = ar ? 'اضغط لفتح دعوتك في تطبيق فُرص.' : 'Tap below to open your invitation in Furas.';
+  } else {
+    help.textContent = ar ? 'اضغط لفتح الرابط في فُرص. يمكنك أيضًا إدخال الرمز المكوّن من ستة أرقام من الرسالة في التطبيق.' : 'Tap below to continue in Furas. You can also enter the six-digit code from your email in the app.';
+  }
 }
 </script></body></html>
