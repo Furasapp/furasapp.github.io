@@ -140,7 +140,7 @@ body.rtl .nav-links a { margin-left: 0; margin-right: 20px; }
 .hero .tagline-ar {
   font-size: 14px;
   opacity: 0.55;
-  letter-spacing: 1px;
+  letter-spacing: normal;
   margin-bottom: 14px;
   direction: rtl;
 }
@@ -151,7 +151,8 @@ body.rtl .nav-links a { margin-left: 0; margin-right: 20px; }
   letter-spacing: -1.5px;
   margin-bottom: 20px;
 }
-body.rtl .hero h1 { letter-spacing: 0; }
+body.rtl .hero h1,
+body.rtl nav .logo { letter-spacing: normal; }
 .hero h1 span { opacity: 0.5; }
 .hero p {
   font-size: 17px;
